@@ -1,0 +1,72 @@
+# Orden de canales por país. Se publican los 10 primeros que funcionen; el resto queda de reserva.
+# * = noticias (se muestran primero).  @Id = canal tomado de iptv-org.  [XX] = código de país.
+# Para cambiar la lista, editá una línea y guardá: se vuelve a generar sola.
+
+Argentina [AR]: *TN Todo Noticias, *C5N, *LN+, *Crónica TV, Telefe, El Trece, Televisión Pública, América, El Nueve, *A24, *Canal 26, *+Perfil, Net TV, DeporTV, Cine.AR, Encuentro, Telemax, Tec TV, @Canal10Cordoba.ar, @Canal9Litoral.ar, @Canal7Neuquen.ar, @BayresTV.ar, @Canal3LaPampa.ar, @TelefeTucuman.ar, @MisionesCuatro.ar, @Canal7Jujuy.ar, @Canal8SanJuan.ar, @Canal13SanLuis.ar, @CatamarcaTV.ar, @TVPublicaFueguina.ar, Aunar, TV Universidad
+Noticias internacionales [--]: *Euronews Español, *DW Español, *France 24 Español, *RTVE 24H, *BBC News, *Al Jazeera, *CBS News, *NBC News NOW, *Sky News (UK), *ABC News Live, *Euronews, *DW, *France 24, *Channel News Asia, *NHK World Japan, *Reuters, *TRT World
+Albania [AL]: *Report TV, *Top News, *News 24, *A2 CNN Albania, *Ora News, Vizion Plus, *Euronews Albania, *ABC News Albania, *Syri, *CNA, *Panorama TV, Kanali 7
+Alemania [DE]: *Tagesschau24, *Welt, Das Erste, ZDF, *Phoenix, *DW, *ZDFinfo, 3sat, ARTE, ZDFneo, ONE, ARD Alpha, NDR Niedersachsen, WDR, HR, KiKa, *Euronews Deutsch
+Arabia Saudita [SA]: *Al Ekhbariya, *Al Arabiya العربية, *Al Hadath العربية, Al Saudiya, SBC Saudi Arabia, Rotana Khalijia, Rotana Cinema KSA, Rotana Drama, Rotana Comedy, Rotana Classic, Thikrayat, Al Saudiya Alaan
+Argelia [DZ]: *@AL24News.dz, *@EnnaharTV.dz, *@EchoroukNews.dz, @TV1.dz, @TV3.dz, @EchoroukTV.dz, @ElBiladTV.dz, @ElHayatTV.dz
+Australia [AU]: *ABC News, ABC, Seven, Nine, SBS, 10 HD, *Ticker News, *Sky News Now (AU), 7two, 7mate, 10 Bold, 10 Peach, ABC Me, SBS Viceland, 9Gem, C31 Melbourne
+Austria [AT]: *oe24, *P3TV, ORF III, Servus TV, *W24, RTV, RTS, Tirol TV, R9
+Bélgica [BE]: *LN24, La Une, EEN, RTL-Be, *BX1, La Trois, Tipik, TV5 Monde, Bruzz, Arte Belgique
+Bolivia [BO]: @Unitel.bo, @RedUno.bo, @ATB.bo, *@BoliviaTV.bo, @Bolivision.bo, @RTP.bo, *@CadenaA.bo, @PAT.bo, *@ELDEBER.bo, @Gigavision.bo, @AbyaYalaTV.bo, @TVUniversitaria.bo
+Brasil [BR]: *@CNNBrasil.br, *@SBTNews.br, *Record News, *@JovemPanNews.br, @RedeGlobo.br, SBT, @Record.br, @Band.br, @TVBrasil.br, TV Cultura, *@CanalUOL.br, *@TimesBrasil.br, @RedeTV.br, @RedeMinas.br, TV Câmara, TVE RS, Futura, @CanalGov.br, Rede Brasil, COM Brasil
+Canadá [CA]: *CBC News, *CTV News, *Global News, *@CP24.ca, *ICI RDI, CBC Toronto, CTV Toronto, ICI Télé HD, TVA, Noovo, Télé Québec, *CBC News Network, *@CityNewsToronto.ca, CTV 2, CPAC (EN), CHCH, Savoir Média, ICI Montreal
+Chile [CL]: *24 horas, *T13 en vivo, *Meganoticias, *Chilevisión Noticias, Mega, Chilevisión, Canal 13, TVN, *Bio Bio TV, *@MeganoticiasAhora.cl, TV+, @LaRed.cl, 13 Cultura, 13 Entretención, UChile TV, UCV Televisión, 13 Kids, El Pingüino TV
+China [CN]: *CCTV-13 新闻, CCTV-1 综合, *CGTN, CCTV-4 中文国际（亚）, *CCTV-2 财经, CCTV-9 纪录, CCTV-3 综艺, CCTV-6 电影, CCTV-7 国防军事, CCTV-8 电视剧, *CGTN Español, CCTV-4 中文国际（欧）, CCTV-4 中文国际（美）, CGTN Documentary English, *FZTV-1 News 新闻综合频道
+Colombia [CO]: *@NoticiasRCN.co, @CaracolTV.co, @CanalRCN.co, @SenalColombia.co, @CanalInstitucional.co, @Canal1.co, *@NTN24.co, *@Cablenoticias.co, @Teleantioquia.co, @Telepacifico.co, @Telecaribe.co, @CanalCapital.co, *@Noticiero90Minutos.co, @CanalTRO.co, @Telecafe.co, @CanalTrece.co, @Teleislas.co, @CanalTRECE.co
+Corea del Sur [KR]: *KBS 1TV, MBC TV, SBS TV, *Arirang, KBS World, EBS 1, *@YTN.kr, EBS 2, OBS TV, KBS Korea, JTV TV, UBC TV, KBC TV
+Costa Rica [CR]: Canal 6, Canal 11, Canal 4, Canal 8, Canal 2 CDR, Canal 1, 88 Stereo
+Croacia [HR]: *N1 Hrvatska, HRT 1, Nova TV, RTL, HRT 2, *HRT 4, RTL 2, HRT 3, Sportska televizija, *TV Nova, CMC TV, Osječka televizija (OSTV)
+Dinamarca [DK]: DR1, DR2, *TV 2/Nord, *TV 2/Østjylland, *TV 2/Øst, *TV 2/Fyn, *TV Syd+, *TV/Midt-Vest, *TV 2/Bornholm, Folketinget TV, Kanal Hovedstaden
+Ecuador [EC]: *@Ecuavisa.ec, *@Teleamazonas.ec, @TCTelevision.ec, @RTS.ec, *@EcuadorTV.ec, @Gamavision.ec, *@RTU.ec, @OromarTV.ec, @TVLegislativa.ec, @Telerama.ec, @EducaTV.ec, @ZaracayTV.ec
+Egipto [EG]: *Al Qahera News, *Al Ghad TV, MBC Masr 1, Alhayat TV, MBC Masr 2, Rotana Cinema, Watan TV, Koogi TV, Al Ghad Plus
+El Salvador [SV]: @Canal2.sv, @Canal6.sv, *@Canal10.sv, *@Canal21.sv, @TVMElSalvador.sv, @TLPlus.sv, @LegislativeAssemblyofElSalvador.sv, @TVOCanal23.sv, @WOWTV.sv
+Emiratos Árabes Unidos [AE]: *Sky News Arabia, *Al Arabiya Business, Dubai TV, Abu Dhabi TV, MBC 1, MBC 4, MBC Drama, Dubai One, Sharjah TV, Sama Dubai, MBC 2, MBC 5, Al Aan TV, Dubai Sports 1
+España [ES]: *24h, *euronews, La 1, Antena 3, Telecinco, La Sexta, Cuatro, *3/24, La 2, Telemadrid, TV3Cat, Canal Sur Andalucía, *Negocios, *El País, Neox, Mega, FDF, ETB2, Aragón TV, À Punt TV, Televisión Canaria
+Estados Unidos [US]: *ABC News, *CBS News, *NBC News, *FOX Live Now, *Scripps News, *Newsmax TV, *Bloomberg, *Reuters TV, *Cheddar, *USA Today, *Court TV, NASA TV Media, *WeatherNation, *Fox Weather, *CNBC, America TeVe
+Finlandia [FI]: *MTV Uutiset Live, Yle TV1, MTV3, Yle TV2, Nelonen, Yle Teema Fem, MTV Sub, Jim, Liv, TV5 Finland, Kutonen, Star Channel Finland
+Francia [FR]: *BFM TV, *franceinfo:, *LCI, *CNews, *France 24, TF1, @France2.fr, M6, France 3, France 5, Arte, *LCP, TMC, W9, *Public Sénat, *Euronews Français, L'Équipe, TFX, Gulli
+Grecia [GR]: *ERT News, *Mega News, Skai TV, ANT1, AlphaTV, Star, ERT 1, *One Channel, Open TV, *Action24, *Kontra, *Naftemporiki TV, *Vouli TV, *Euronews Greek
+Guatemala [GT]: *@Guatevision.gt, @Canal3.gt, @Canal7.gt, @Canal27.gt, @Canal11.gt, @Canal13.gt, @TVMaya.gt, @VeaCanal.gt, @TVUSAC.gt, @Canal9CongresodelaRepublica.gt
+Honduras [HN]: *@HCH.hn, *@TSi.hn, @Canal5ElLider.hn, *@Canal11.hn, @AztecaHonduras.hn, @TENCanal10.hn, *@MasNoticiasTelevision.hn, @VTV.hn, @CampusTV.hn, @LTV.hn, @MayaTV.hn
+Hungría [HU]: *M1, *Hír TV, *ATV, Duna TV, RTL Klub, TV2, *Euronews Hungarian, Duna World / M4+ Sport, M2 / Petőfi TV, M5 Hungary, DTV
+India [IN]: *DD News, *NDTV India, *Aaj Tak, *India Today, *NDTV 24x7, *WION, *ABP News, *India TV, *CNN-News18, DD National, *ZEE News, *DD India, *News18 India, *Republic Bharat, *TV9 Bharatvarsh
+Irán [IR]: *IRINN, *Press TV, IRIB TV1, IRIB TV2, IRIB TV3, *Al-Alam News Network, IRIB Nasim, IRIB TV4, iFilm, IRIB Mostanad, IRIB Varzesh, IRIB TV5/Tehran TV
+Irlanda [IE]: *RTE News, RTÉ One, RTÉ2, Virgin Media 1, TG4, Virgin Media 2, Virgin Media 3, *Houses of the Oireachtas Channel, Virgin Media 4
+Israel [IL]: *i24 News, כאן 11, ערוץ 13, ערוץ 14, מكان 33, *Knesset, כאן חינוכית, 9 канал
+Italia [IT]: *Rai News 24, *TGCOM 24, *Sky TG24, Rai 1, Canale 5, Rai 2, Rai 3, La7, Italia 1, Rete 4, *Euronews Italiano, Nove, Rai 4, Rai 5, Rai Movie, Rai Premium, TV8, Rai Storia
+Japón [JP]: *NHK WORLD JAPAN, *日テレNEWS, *FNNプライムオンライン, *MBSニュース, *ウェザーニュースLiVE, TOKYO MX チャンネル, NHK総合 (東京), 日本テレビ, テレビ朝日, TBSテレビ, フジテレビ, テレビ東京
+Líbano [LB]: MTV Lebanon, *Al Mayadeen, Al Manar, Tele Liban, *ALWifak News TV, Voice of Lebanon, Arabica TV, Falestinona Channel
+Marruecos [MA]: *@Medi1TVArabic.ma, *@Medi1TVAfrique.ma, @2MMonde.ma, @AlMaghribia.ma, @TeleMaroc.ma, @TamazightTV.ma, @LaayouneTV.ma, @ChadaTV.ma, @Arryadia.ma, @AflamTV.ma
+México [MX]: *ADN Noticias, *@MilenioTelevision.mx, *TeleFormula, *Canal 6 Multimedios, Las Estrellas, @AztecaUno.mx, @Azteca7.mx, @Canal5.mx, Canal Once, *@AMXNoticias.mx, *MVM Noticias, @Capital21.mx, @Canal22Nacional.mx, @CanalOnce.mx, @Canal44.mx, @AztecaInternacional.mx, RCG 3 Saltillo, México Travel TV
+Nicaragua [NI]: @Canal10.ni, @TN8.ni, @VivaNicaraguaCanal13.ni, *@CDNN23.ni, @Canal6.ni, @VosTV.ni, @NicaPlus.ni
+Nigeria [NG]: *Channels TV, *TVC News, *News Central, *Silverbird News 24, Wazobia Max TV Nigeria, Soundcity TV, Itage TV, Rave TV, Advocate Broadcasting Network
+Noruega [NO]: NRK1, NRK2, NRK3, NRK Super, Frikanalen, Kanal 10 Norge
+Nueva Zelanda [NZ]: @TVNZ1.nz, @TVNZ2.nz, @Three.nz, @WhakaataMaori.nz, @TeReo.nz, *@ParliamentTV.nz, @TVNZDUKE.nz, @WairarapaTV.nz
+Países Bajos [NL]: *NH Nieuws, RTV Rijnmond, Omroep West, Omroep Brabant, Omroep Gelderland, RTV Utrecht, RTV Oost, RTV Noord, L1, Omrop Fryslân, RTV Drenthe, Omroep Zeeland, Omroep Flevoland
+Pakistán [PK]: *@GeoNews.pk, *@ARYNews.pk, *@DunyaNews.pk, *@92NewsHD.pk, *@PTVNews.pk, *@HumNews.pk, @HumTV.pk, *@NeoNews.pk, *@LahoreNews.pk, *@24NewsHD.pk, *@AajNews.pk, *@CapitalTV.pk, @HarPalGeo.pk
+Panamá [PA]: @TVMax.pa, *@Telemetro.pa, *@NexTVCanal21.pa, @PlusTV.pa, @BTVPanama.pa, @TVN2.pa, @SERTV.pa
+Paraguay [PY]: *@ABCTVParaguay.py, *@Gen.py, *@NPY.py, @SNT.py, @Telefuturo.py, @Trece.py, *@ParaguayTV.py, *@A24Paraguay.py, @AmericaParaguay.py, @Latele.py, @Unicanal.py, @Paravision.py, *@4DmasNoticiasTV.py, @MiTV.py, @RedDigital.py
+Perú [PE]: *@LatinaNoticias247.pe, *@RPPTV.pe, *@TVPeruNoticias.pe, @AmericaTelevision.pe, @ATV.pe, Latina, Panamericana TV, *ATV+ Noticias, *Exitosa (ex-Karibeña), @TVPeru.pe, *@WillaxTV.pe, *@ExitosaTV.pe, @ATVSur.pe, Cosmos TV
+Polonia [PL]: *Belsat, *TVP Info, *TVP World, *Polsat News, *TV Republika, *wPolsce24, TVP1, TVP2, Polsat, TVN, TV4, TV Puls, *Euronews, *Echo24, Eska TV, 4 Fun TV, TV Trwam
+Portugal [PT]: *RTP notícias, *CNN Portugal, *RTP3, SIC, TVI, RTP1, RTP2, *Euronews em Português, Porto Canal, RTP Memória, RTP Mundo, RTP África, RTP Açores, RTP Madeira
+Qatar [QA]: *Al Jazeera العربية, *Al Jazeera, *Al Jazeera Mubasher, *Al Araby TV, *Al Jazeera 2, Qatar Television, Al Rayyan, Qatar Television 2, Al Jazeera Documentary, Alkass One, Alkass Two
+Reino Unido [GB]: *BBC News, *Sky News, *GB News, *TalkTV, BBC One, ITV 1, BBC Two, Channel 4, Channel 5, *The Guardian, BBC Four, BBC Three, *BBC Parliament, *Bloomberg TV, ITV 2, S4C, STV
+República Checa [CZ]: *CNN Prima News, *TN Live, *ČT24, ČT1, TV Nova, ČT2, Nova Cinema, Prima Krimi, Prima MAX, ČT sport Plus, Nova Action, Praha TV, Óčko, ČT :D
+República Dominicana [DO]: *@RNN.do, *@CDN.do, @Telesistema11.do, @Antena7.do, @ColorVision.do, Canal RTVD 4, @TeleUniverso.do, @TeleMicro.do, *@DeUltimoMinutoTV.do, *@AcentoTV.do, @CinevisionCanal19.do, @CanalCatorce.do
+Rumania [RO]: *Antena 3 CNN, *România TV, *TVR Info, *Digi24, Pro TV, TVR 1, *Euronews România, TVR 2, TVR 3, TVR International, TVR Cluj, TVR Iași, TVR Timișoara, TVR Craiova
+Rusia [RU]: *Россия-24 (1080p), *Россия-24 (720p), *РБК, Первый канал, Россия 1, НТВ, *Euronews по-русски, *Москва 24, Россия-Культура, ОТР, Рен ТВ, ТВ Центр, ТНТ, СТС, Пятый канал, Звезда
+Serbia [RS]: *Newsmax Balkans, *N1, *Euronews Srbija, RTS 1, RTS 2, *Blic TV, *Kurir TV, Red TV, RTS Svet, RTV 1, IDJ TV
+Sudáfrica [ZA]: *SABC News, *@SABCNews.za, @SABC1.za, @SABC2.za, @SABC3.za, *@LN24SA.za, @WildEarth.za, @HomebaseTV.za
+Suecia [SE]: *SVT 24, *Expressen TV, SVT 1, SVT 2, *Di TV, Kunskapskanalen, TV4, ATG Live, Västmanlands TV, Kanal 10 Sverige, Öppna Kanalen Skövde
+Suiza [CH]: SRF 1, *RTS Un, RSI La 1, RSI La 2, *Teleticino, TVM 3
+Tailandia [TH]: *@ThaiPBS.th, *@TNN16.th, *@NationTV.th, @Channel7.th, @3HD.th, @WorkpointTV.th, *@ThairathTV.th, @One31.th, @AmarinTV.th, @MCOTHD.th, @NBT2HD.th, @GMM25.th, @Channel8.th, @MONO29.th
+Taiwán [TW]: *FTV News (民視新聞台), *TTV News (台視新聞台), *Taiwan+, *CTV News Channel (中視新聞台), 民視無線台, PTS (公視主頻), TTV Main Channel (臺灣電視台), CTV (中視), FTV Taiwan (民視台灣台), FTV One (民視第一台)
+Turquía [TR]: *TRT Haber, *@NTV.tr, *@CNNTurk.tr, *@HalkTV.tr, *@AHaber.tr, TRT 1, @KanalD.tr, @StarTV.tr, @ATV.tr, @TV8.tr, *TRT World, @NOWTV.tr, @ShowTV.tr, @Kanal7.tr, TRT Belgesel, TRT 2, TRT Türk
+Ucrania [UA]: *24 Kanal, *5 Kanal, *Pershyi, *FREEДOM, 1+1 Ukraina, ICTV2, Inter, Novyi Kanal, *Київ 24, Suspilne Kultura, TET, 2+2, *Суспільне Київ, NTN, Mega
+Uruguay [UY]: @Canal4.uy, @Canal5.uy, @Canal10.uy, @Canal12.uy, @TVCiudad.uy, @CanalOncePlus.uy, @CanalMas.uy, @DesdeElSurTV.uy, @LaElegidaTelevision.uy, @TVUniversalUruguay.uy, @VTVPlus.uy
+Venezuela [VE]: *Globovisión, Venevisión, Televen, *Telesur, *@VenezolanadeTelevision.ve, Vale TV, *@NTN24.ve, @GlobalTV.ve, @PromarTV.ve, Latina TV, @TelevisoradeOriente.ve, @Telecentro.ve, inter TV
+Vietnam [VN]: *@VTV1.vn, @VTV3.vn, @HTV7.vn, @HTV9.vn, *@HanoiTV1.vn, @DaNangTV1.vn, @CanThoTV.vn, *@AnNinhTV.vn, @DongNaiTV1.vn, @HTV1.vn
