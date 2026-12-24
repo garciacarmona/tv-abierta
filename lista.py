@@ -65,8 +65,9 @@ def leer_ranking(ruta):
         if m:
             cs = []
             for c in filter(None, (c.strip() for c in m[4].split(","))):
-                ref, _, mostrar = c.lstrip("*").partition("=")
-                cs.append((c.startswith("*"), ref.strip(), mostrar.strip()))
+                directo = re.search(r"<(https?://[^>]+)>", c)
+                ref, _, mostrar = re.sub(r"<[^>]*>", "", c).lstrip("*").partition("=")
+                cs.append((c.startswith("*"), ref.strip(), mostrar.strip(), directo[1] if directo else ""))
             out.append((archivo, m[1].strip(), m[2], int(m[3] or TOPE), cs))
     return out
 
@@ -256,8 +257,10 @@ def main():
 
     for _, grupo, pais, tope, lista in ranking:
         usados = set()
-        for n, (noticia, ref, mostrar) in enumerate(lista, 1):
+        for n, (noticia, ref, mostrar, directo) in enumerate(lista, 1):
             c = buscar(grupo, pais, ref)
+            if directo:
+                c = dict(c, cand=[directo] + c["cand"])
             c = dict(c, nombre=mostrar or c["nombre"], grupo=grupo, noticia=noticia, puesto=n, cand=list(dict.fromkeys(c["cand"]))[:5])
             k = clave(c["nombre"])
             if k in usados or k in vetados:
