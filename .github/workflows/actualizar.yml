@@ -10,9 +10,9 @@ permissions:
   contents: write
 concurrency:
   group: lista
+  cancel-in-progress: true
 env:
   MIN_ALTO: "720"
-  CANALES_POR_PAIS: "10"
   MI_PAIS: "AR"
   HILOS: "40"
 jobs:
@@ -31,7 +31,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add lista.m3u README.md
+          git add ./*.m3u README.md
           git commit -q -m "Actualización $(date -u +%F)" || exit 0
           git pull -q --rebase
           git push -q
