@@ -1,4 +1,4 @@
-import collections, concurrent.futures as cf, datetime, json, os, re, subprocess, sys, time, unicodedata
+import collections, concurrent.futures as cf, datetime, json, os, re, subprocess, sys, threading, time, unicodedata
 import urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
@@ -17,11 +17,8 @@ PAGINAS = ("youtube.com", "youtu.be", "twitch.tv", "dailymotion.com")   # págin
 # Proxies y retransmisores no oficiales: no se usan aunque funcionen
 DUDOSOS = """workers.dev vercel.app tinyurl.com nxplay.com.br cdntvms.com.br bitred.cl satlabscloud.com.br iptvperu.tv
 centaurychile.com brasilstream.com.br onnethn.com edgectc.com usastreams.com freem3u.xyz dethich.pw qd.je aynaott.com
-iiptvcdn.com daydreamer-json.cc trapemn.tv tucableip.com githubusercontent.com""".split()
-TOPE = int(E("CANALES_POR_PAIS", "10"))
-RESERVAS = 12          # candidatos extra que se prueban por país
-RELLENO_NO = re.compile(r"radio|\d*fm\d*\b|spin 103|qvc|shop|gems|jewel|hobby|ewtn|tbn|kids|quran|gospel|lottery|racing", re.I)
-NOTICIAS = re.compile(r"news|notici|\bn1\b|24(?!/)|haber|info\b|новост|nyheter", re.I)
+iiptvcdn.com daydreamer-json.cc trapemn.tv tucableip.com githubusercontent.com tyc-app-web.vodgc.net ddns.net""".split()
+TOPE = 20              # canales por carpeta si el ranking no indica otra cosa
 
 ES = {"Albania":"Albania","Andorra":"Andorra","Argentina":"Argentina","Armenia":"Armenia","Australia":"Australia",
 "Austria":"Austria","Azerbaijan":"Azerbaiyán","Belarus":"Bielorrusia","Belgium":"Bélgica","Bosnia and Herzegovina":"Bosnia y Herzegovina",
@@ -58,13 +55,19 @@ def clave(nombre):
 
 
 def leer_ranking(ruta):
-    """[(grupo, código, [(es_noticia, nombre o @Id)])]"""
-    out = []
+    """[(archivo, carpeta, país, máximo, [(es_noticia, referencia, nombre a mostrar)])]"""
+    out, archivo = [], "lista.m3u"
     for l in Path(ruta).read_text("utf-8").splitlines():
-        m = re.match(r"([^#\[]+)\[(..)\]:(.*)", l.strip())
+        l = l.strip()
+        if l.startswith(">>"):
+            archivo = l[2:].strip()
+        m = re.match(r"([^#\[>]+)\[(..)(?:\|(\d+))?\]:(.*)", l)
         if m:
-            cs = [c.strip() for c in m[3].split(",") if c.strip()]
-            out.append((m[1].strip(), m[2], [(c.startswith("*"), c.lstrip("*").strip()) for c in cs]))
+            cs = []
+            for c in filter(None, (c.strip() for c in m[4].split(","))):
+                ref, _, mostrar = c.lstrip("*").partition("=")
+                cs.append((c.startswith("*"), ref.strip(), mostrar.strip()))
+            out.append((archivo, m[1].strip(), m[2], int(m[3] or TOPE), cs))
     return out
 
 
@@ -74,8 +77,8 @@ def leer(texto):
         l = l.strip()
         if l.startswith("#EXTINF"):
             info, opciones = l, False
-        elif l.startswith("#EXTVLCOPT"):
-            opciones = True
+        elif l.startswith("#EXTVLCOPT:http-referrer"):
+            opciones = True     # exige simular otra página: no se usa
         elif l and not l.startswith("#") and info:
             nombre = re.sub(r'^#EXTINF:\S+(?:\s+[\w-]+="[^"]*")*\s*,', "", info)
             yield info, nombre, l, opciones
@@ -86,7 +89,7 @@ def utilizable(url):
     h = (urllib.parse.urlsplit(url).hostname or "").lower()
     if not url.lower().startswith(("http://", "https://")) or not h:
         return False
-    if any(h == p or h.endswith("." + p) for p in PAGINAS + tuple(DUDOSOS)):
+    if any(h == p or h.endswith(("." + p, "-" + p)) for p in PAGINAS + tuple(DUDOSOS)):
         return False
     return IP_OK or not re.fullmatch(r"[\d.]+|.*:.*", h)   # IP pelada = retransmisión no oficial
 
@@ -180,7 +183,7 @@ def probar(url):
 
 
 def respaldo():
-    por_id, por_nombre, nombres = collections.defaultdict(list), collections.defaultdict(list), {}
+    por_id, por_nombre, nombres, datos = collections.defaultdict(list), collections.defaultdict(list), {}, {}
     for f in sorted(RESPALDO.glob("*.m3u")):
         pais = f.stem[:2].upper()
         for info, nombre, url, opciones in leer(f.read_text("utf-8", "ignore")):
@@ -195,7 +198,8 @@ def respaldo():
                 nombres.setdefault(i, re.sub(r"\s*[(\[].*", "", nombre))
                 por_id[i].append((alto, url))
             por_nombre[pais, clave(nombre)].append((alto, url))
-    return por_id, por_nombre, nombres
+            datos.setdefault(url, (atributo(info, "tvg-id").split("@")[0], re.sub(r"\s*[(\[].*", "", nombre)))
+    return por_id, por_nombre, nombres, datos
 
 
 def orden(s):
@@ -205,7 +209,7 @@ def orden(s):
 def main():
     afuera = collections.Counter()
     texto = Path(BASE).read_text("utf-8") if os.path.exists(BASE) else bajar(BASE, 20_000_000, 60)[0].decode("utf-8")
-    por_id, por_nombre, nombres = respaldo()
+    por_id, por_nombre, nombres, datos = respaldo()
     f = Path("excluir.txt")
     vetados = {clave(x) for x in f.read_text("utf-8").splitlines() if x.strip()} if f.exists() else set()
 
@@ -226,62 +230,69 @@ def main():
         extra = extra + por_nombre.get(("UK" if pais == "GB" else pais, clave(nombre)), [])
         c["cand"] += [u for _, u in sorted(extra, reverse=True)]
 
-    # 2. Orden por país: primero el ranking y después el resto como reserva
+    # 2. Carpetas en el orden del ranking
     ranking = leer_ranking(E("RANKING", "ranking.txt"))
-    canales, sin_enlace, puestos = [], collections.defaultdict(list), {}
+    canales, sin_enlace = [], collections.defaultdict(list)
+    topes = {g: t for _, g, _, t, _ in ranking}
+    archivos = {g: a for a, g, _, _, _ in ranking}
+    lugar = {g: n for n, g in enumerate(topes)}
 
-    def agregar(grupo, c, noticia):
-        n = puestos[grupo] = puestos.get(grupo, 0) + 1
-        cand = list(dict.fromkeys(c["cand"]))[:5]
-        if cand:
-            canales.append(dict(c, grupo=grupo, cand=cand, noticia=noticia, puesto=n))
-        elif n <= TOPE + 2:
-            sin_enlace[grupo].append(c["nombre"])
-        return bool(cand)
+    def buscar(grupo, pais, ref):
+        if re.match(r"@[A-Z]{2}:", ref):
+            cand = [u for _, u in sorted(por_nombre.get((ref[1:3], clave(ref[4:])), []), key=lambda x: -x[0])]
+            ident, nombre = datos.get(cand[0], ("", ref[4:])) if cand else ("", ref[4:])
+            return dict(nombre=nombre, id=ident, logo="", pais=pais, local=False, cand=cand)
+        if ref.startswith("@"):
+            i = ref[1:].lower()
+            local = i.endswith("." + MI_PAIS.lower())
+            return dict(nombre=nombres.get(i, ref[1:].split(".")[0]), id=ref[1:], logo="", pais=pais, local=local,
+                        cand=[u for _, u in sorted(por_id.get(i, []), key=lambda x: -x[0])])
+        k = clave(ref)
+        grupos = [g for g in fuente if g == grupo or grupo.startswith(g)] + \
+                 [g for g in fuente if any(c["pais"] == pais for c in fuente[g].values())] + list(fuente)
+        c = next((fuente[g][k] for g in grupos if k in fuente[g]), None)
+        return c or dict(nombre=ref, id="", logo="", pais=pais, local=pais == MI_PAIS,
+                         cand=[u for _, u in por_nombre.get(("UK" if pais == "GB" else pais, k), [])])
 
-    for grupo, pais, lista in ranking:
-        usados, utiles = set(), 0
-        for noticia, ref in lista:
-            if ref.startswith("@"):
-                i = ref[1:].lower()
-                nombre = nombres.get(i, ref[1:].split(".")[0])
-                c = dict(nombre=nombre, id=ref[1:], logo="", pais=pais, local=pais == MI_PAIS,
-                         cand=[u for _, u in sorted(por_id.get(i, []), reverse=True)])
-            else:
-                k = clave(ref)
-                c = fuente.get(grupo, {}).get(k) or next((g[k] for g in fuente.values() if k in g), None) or \
-                    dict(nombre=ref, id="", logo="", pais=pais, local=pais == MI_PAIS,
-                         cand=[u for _, u in sorted(por_nombre.get(("UK" if pais == "GB" else pais, k), []), reverse=True)])
+    for _, grupo, pais, tope, lista in ranking:
+        usados = set()
+        for n, (noticia, ref, mostrar) in enumerate(lista, 1):
+            c = buscar(grupo, pais, ref)
+            c = dict(c, nombre=mostrar or c["nombre"], grupo=grupo, noticia=noticia, puesto=n, cand=list(dict.fromkeys(c["cand"]))[:5])
             k = clave(c["nombre"])
             if k in usados or k in vetados:
                 continue
-            usados.add(k)
-            utiles += agregar(grupo, c, noticia)
-        for k, c in fuente.get(grupo, {}).items():
-            if k not in usados and k not in vetados and utiles < TOPE + RESERVAS and not RELLENO_NO.search(c["nombre"]):
-                utiles += agregar(grupo, c, bool(NOTICIAS.search(c["nombre"])))
-    # países sin ranking propio: noticias primero y luego el orden de la fuente
-    TEMAS = ("noticias (", "documentales", "economia", "clima", "musica")
-    for grupo, cs in fuente.items():
-        if grupo in puestos or orden(grupo).startswith(TEMAS):
-            continue
-        utiles = 0
-        for k, c in sorted(cs.items(), key=lambda x: not NOTICIAS.search(x[1]["nombre"])):
-            if k not in vetados and utiles < TOPE + RESERVAS and not RELLENO_NO.search(c["nombre"]):
-                utiles += agregar(grupo, c, bool(NOTICIAS.search(c["nombre"])))
-    print(f"Canales a probar: {len(canales)} en {len(puestos)} países", flush=True)
+            if c["cand"]:
+                usados.add(k)
+                canales.append(c)
+            elif n <= tope:
+                sin_enlace[grupo].append(c["nombre"])
+        sin_enlace[grupo] = [x for x in dict.fromkeys(sin_enlace[grupo]) if clave(x) not in usados]
+    print(f"Canales a probar: {len(canales)} en {len(topes)} carpetas", flush=True)
     if E("SOLO_CONTAR"):
         por = collections.defaultdict(list)
         for c in canales:
             por[c["grupo"]].append(("*" if c["noticia"] else "") + c["nombre"])
-        for g in puestos:
-            print(f"{g} ({len(por[g])}): {', '.join(por[g][:12])} || sin enlace: {', '.join(sin_enlace[g])}")
+        for g in topes:
+            print(f"{g} ({len(por[g])}): {', '.join(por[g])} || sin enlace: {', '.join(sin_enlace[g])}")
         return
+
+    hechos, candado = {}, threading.Lock()
+
+    def una_vez(u):
+        with candado:
+            f = hechos.get(u)
+            mio = f is None
+            if mio:
+                f = hechos[u] = cf.Future()
+        if mio:
+            f.set_result(probar(u))
+        return f.result()
 
     def elegir(c):
         primero, bloqueado = None, None
         for u in c["cand"]:
-            motivo, alto = probar(u)
+            motivo, alto = una_vez(u)
             if motivo == "ok":
                 return c, u, motivo, alto
             primero = primero or motivo
@@ -295,6 +306,7 @@ def main():
     buenos, pendientes = [], canales
     for vuelta in (1, 2):   # segunda vuelta para fallas pasajeras
         malos = []
+        hechos.clear()
         with cf.ThreadPoolExecutor(HILOS) as ex:
             for c, u, motivo, alto in ex.map(elegir, pendientes):
                 if u:
@@ -319,35 +331,38 @@ def main():
     # 3. Los mejores TOPE de cada país; las noticias se muestran primero
     por_grupo, mostrado = collections.defaultdict(list), set()
     for b in sorted(buenos, key=lambda b: b[0]["puesto"]):
-        if len(por_grupo[b[0]["grupo"]]) < TOPE:
+        if len(por_grupo[b[0]["grupo"]]) < topes[b[0]["grupo"]]:
             por_grupo[b[0]["grupo"]].append(b)
     buenos = [b for g in por_grupo.values() for b in g]
 
     previos = SALIDA.read_text("utf-8").count("#EXTINF") if SALIDA.exists() else 0
-    if not buenos or len(buenos) < previos * 0.5 and not E("FORZAR"):
+    if not buenos or len(buenos) < previos * 0.5 and E("GITHUB_EVENT_NAME", "schedule") == "schedule":
         sys.exit(f"Sólo {len(buenos)} canales contra {previos} de la versión anterior: no se publica, queda la anterior.")
 
-    propio = ES.get("Argentina") if MI_PAIS == "AR" else next((c["grupo"] for c, *_ in buenos if c["local"]), "")
-    buenos.sort(key=lambda b: (b[0]["grupo"] != propio, b[0]["grupo"] != "Noticias internacionales",
-                               orden(b[0]["grupo"]), not b[0]["noticia"], b[0]["puesto"]))
+    buenos.sort(key=lambda b: (lugar[b[0]["grupo"]], b[0]["puesto"]))
     guias = [g for g in re.split(r"[,\s]+", atributo(texto.splitlines()[0], "x-tvg-url"))
              if any(g.endswith(f"_{p.strip()}.xml.gz") for p in GUIAS)]
-    lineas = [f'#EXTM3U x-tvg-url="{",".join(guias)}"']
-    for c, u, _, _ in buenos:
-        lineas += [f'#EXTINF:-1 tvg-id="{c["id"]}" tvg-name="{c["nombre"]}" tvg-logo="{c["logo"]}" '
-                   f'tvg-country="{c["pais"]}" group-title="{c["grupo"]}",{c["nombre"]}', u]
-    SALIDA.write_text("\n".join(lineas) + "\n", "utf-8")
+    def escribir(ruta, canales):
+        lineas = [f'#EXTM3U x-tvg-url="{",".join(guias)}"']
+        for c, u, _, _ in canales:
+            lineas += [f'#EXTINF:-1 tvg-id="{c["id"]}" tvg-name="{c["nombre"]}" tvg-logo="{c["logo"]}" '
+                       f'tvg-country="{c["pais"]}" group-title="{c["grupo"]}",{c["nombre"]}', u]
+        ruta.write_text("\n".join(lineas) + "\n", "utf-8")
+
+    escribir(SALIDA, buenos)
+    for a in dict.fromkeys(archivos.values()):
+        escribir(SALIDA.with_name(a), [b for b in buenos if archivos[b[0]["grupo"]] == a])
 
     ahora = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3)))
     dudosos = [c["nombre"] for c, _, m, _ in buenos if m != "ok"]
     r = [f"# Lista de TV abierta", "", f"Actualizada: {ahora:%d/%m/%Y %H:%M} (Buenos Aires)", "",
-         f"**{len(buenos)} canales** en {len(por_grupo)} carpetas (hasta {TOPE} por país). Mínimo: {MIN_ALTO}p.", ""]
+         f"**{len(buenos)} canales** en {len(por_grupo)} carpetas. Mínimo: {MIN_ALTO}p.", ""]
     if dudosos:
         r += ["Incluidos sin verificar por bloqueo geográfico: " + ", ".join(dudosos), ""]
-    r += ["| País | Canales | Principales que faltan hoy |", "|---|---|---|"]
+    r += ["| Carpeta | Canales | Principales que faltan hoy |", "|---|---|---|"]
     fallas = collections.defaultdict(list)
     for c in canales:
-        if id(c) in primeros and c["puesto"] <= TOPE and not any(b[0] is c for b in buenos):
+        if id(c) in primeros and c["puesto"] <= topes[c["grupo"]] and not any(b[0] is c for b in buenos):
             fallas[c["grupo"]].append(f"{c['nombre']} ({primeros[id(c)]})")
     for g in dict.fromkeys(b[0]["grupo"] for b in buenos):
         nombres_g = ", ".join(b[0]["nombre"] for b in buenos if b[0]["grupo"] == g)
