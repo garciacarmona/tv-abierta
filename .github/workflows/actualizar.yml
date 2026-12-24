@@ -1,0 +1,37 @@
+# Verifica los canales y publica la lista cada 24 horas
+name: Actualizar lista
+on:
+  schedule:
+    - cron: "17 8 * * *"
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/actualizar.yml", "lista.py", "ranking.txt", "excluir.txt"]
+permissions:
+  contents: write
+concurrency:
+  group: lista
+env:
+  MIN_ALTO: "720"
+  CANALES_POR_PAIS: "10"
+  MI_PAIS: "AR"
+  HILOS: "40"
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+      - name: Preparar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          git clone -q --depth 1 https://github.com/iptv-org/iptv "$RUNNER_TEMP/iptv-org"
+      - name: Verificar canales
+        run: RESPALDO="$RUNNER_TEMP/iptv-org/streams" python3 lista.py
+      - name: Publicar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lista.m3u README.md
+          git commit -q -m "Actualización $(date -u +%F)" || exit 0
+          git pull -q --rebase
+          git push -q
