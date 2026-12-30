@@ -1,20 +1,20 @@
 # Lista de TV abierta
 
-Actualizada: 29/12/2026 13:36 (Buenos Aires)
+Actualizada: 30/12/2026 14:05 (Buenos Aires)
 
-**194 canales** en 14 carpetas. Mínimo: 720p.
+**203 canales** en 14 carpetas. Mínimo: 720p.
 
 | Carpeta | Canales | Principales que faltan hoy |
 |---|---|---|
 | Argentina · Aire y noticias | TN Todo Noticias, América, El Trece, A24, Canal 26, Net TV, Telemax, Telefe Tucumán, Caras TV, Canal 22, Aire de Santa Fe, Canal Orbe 21, Canal Luz | +Perfil (baja calidad), Tec TV (sin respuesta), Bravo TV (http 404), Telefe (sin enlace directo), Canal 7 (ex TV Pública) (sin enlace directo), El Nueve (sin enlace directo), C5N (sin enlace directo), Crónica TV (sin enlace directo), LN+ (sin enlace directo), Encuentro (sin enlace directo), Argentina 12 (sin enlace directo) |
-| Argentina · Interior | Canal 7 Neuquén, Canal 10 Mar del Plata, Canal 2 Mar del Plata, Canal 9 Resistencia, Canal 9 Link, Misiones Cuatro, Canal 7 Jujuy, Canal 4 Jujuy, Canal 7 Salta, Canal 3 La Pampa, Catamarca TV, Canal 7 Santiago del Estero, TV Publica Fueguina, Canal 11 de la Costa | Canal 10 Córdoba (http 404), Canal 9 Litoral (http 404), Canal 6 Posadas (http 404), Canal 8 San Juan (sin respuesta), Telesol (sin respuesta), Canal 13 San Luis (sin respuesta), San Luis + (sin respuesta) |
-| Deportes | Show Sport, Red Bull TV, FIFA+, UFC, Pluto TV Velocidad, Pluto TV Peleas, PFL MMA, Azteca Deportes Premium, ITV Deportes, Top Barça, Rally TV, Top Gear, CBS Sports HQ, CBS Sports Golazo, NBC Sports NOW | DeporTV (sin respuesta), TyC Sports (señal gratuita) (no decodifica), Garage TV (baja calidad), Pluto TV Deportes (baja calidad), Motorvision TV (http 404), Real Madrid TV (http 404), Claro Sports (sin enlace directo) |
-| Infantiles | Pluto TV Junior, Bob Esponja Pantalones Cuadrados, Nickelodeon Clásico, Nick Jr. Club, Nickelodeon Toons, Nickelodeon Teen, Baby Shark TV, Mr. Bean Animated, Los Padrinos Mágicos, Rugrats, Hey Arnold!, clan, Toon Goggles en Espanol | Pluto TV Kids (http 429), El Reino Infantil (http 429), Pokémon (http 429), Los Pitufos (http 429), Las Tortugas Ninja (http 429), Popeye (http 429), Naruto (http 429), Pakapaka (sin enlace directo) |
-| Cine | Zylo Cine Western, Zylo Cine Friki, Cine Romantico, MyTime movie network Spain, MyTime Movie Network Mexico | Cine.AR (sin respuesta), Pluto TV Cine Estelar (http 429), Pluto TV Cine Acción (http 429), Pluto TV Cine Comedia (http 429), Pluto TV Cine Drama (http 429), Pluto TV Cine Suspenso (http 429), Pluto TV Cine Clásico (http 429), Pluto TV Cine Familia (http 429), Pluto TV Cine Romance (http 429), Pluto TV Cine Crimen (http 429), Pluto TV Cine Terror (http 429), Pluto TV Nuestro Cine (http 429), Pluto TV Sci-Fi (http 429), Pluto TV Aventura (http 429), Pluto TV Cine Inspirador (http 429), Estrellas de Acción (http 429), Runtime (http 429), Adrenalina Pura TV (http 429) |
+| Argentina · Interior | Canal 7 Neuquén, Canal 10 Mar del Plata, Canal 2 Mar del Plata, Canal 9 Resistencia, Canal 9 Link, Misiones Cuatro, Canal 6 Posadas, Canal 7 Jujuy, Canal 4 Jujuy, Canal 7 Salta, Canal 3 La Pampa, Telesol, Catamarca TV, Canal 7 Santiago del Estero, TV Publica Fueguina, Ciudad TV Resistencia, Canal 11 de la Costa | Canal 10 Córdoba (http 404), Canal 9 Litoral (http 404), Canal 8 San Juan (sin respuesta), Canal 13 San Luis (sin respuesta), San Luis + (sin respuesta) |
+| Deportes | Show Sport, Red Bull TV, FIFA+, UFC, Pluto TV Velocidad, Pluto TV Peleas, PFL MMA, Azteca Deportes Premium, ITV Deportes, Top Barça, Real Madrid TV, Rally TV, CBS Sports HQ, CBS Sports Golazo, NBC Sports NOW, Pluto TV E-Sports | DeporTV (sin respuesta), TyC Sports (señal gratuita) (http 500), Garage TV (baja calidad), Pluto TV Deportes (baja calidad), Motorvision TV (http 404), Top Gear (baja calidad), Claro Sports (sin enlace directo) |
+| Infantiles | Pluto TV Junior, Bob Esponja Pantalones Cuadrados, El Reino Infantil, Nickelodeon Clásico, Nick Jr. Club, Nickelodeon Toons, Nickelodeon Teen, Baby Shark TV, Mr. Bean Animated, Las Tortugas Ninja, Rugrats, Hey Arnold!, Popeye, clan, Toon Goggles en Espanol, Pluto TV Anime | Pluto TV Kids (http 429), Pokémon (http 429), Los Pitufos (http 429), Los Padrinos Mágicos (http 429), Naruto (http 429), Pakapaka (sin enlace directo) |
+| Cine | Pluto TV Cine Acción, Pluto TV Cine Drama, Zylo Cine Western, Zylo Cine Friki, MyTime movie network Spain, MyTime Movie Network Mexico | Cine.AR (sin respuesta), Pluto TV Cine Estelar (http 429), Pluto TV Cine Comedia (http 429), Pluto TV Cine Suspenso (http 429), Pluto TV Cine Clásico (http 429), Pluto TV Cine Familia (http 429), Pluto TV Cine Romance (http 429), Pluto TV Cine Crimen (http 429), Pluto TV Cine Terror (http 429), Pluto TV Nuestro Cine (http 429), Pluto TV Sci-Fi (http 429), Pluto TV Aventura (http 429), Pluto TV Cine Inspirador (http 429), Estrellas de Acción (http 429), Runtime (http 429), Adrenalina Pura TV (http 429) |
 | Series y novelas | Zylo Todo Novelas, Canela.TV, BBC Drama | Pluto TV Series (http 429), Pluto TV Series Latinas (http 429), Pluto TV Series de Comedia (http 429), Pluto TV Series de Drama (http 429), Pluto TV Series de Crimen (http 429), Pluto TV Series Retro (http 429), Pluto TV Novelas (http 429), MasterChef Argentina (http 429), The Walking Dead by AMC (http 429), Comedy Central Pluto TV (http 429), CSI: Miami (http 429), NCIS (http 429), MacGyver (http 429), Hechizada (http 429), Mi Bella Genio (http 429), Pluto TV Star Trek (http 429), Los Asesinatos de Midsomer (http 429), Hells Kitchen (http 429), Sony One Shark Tank México (http 429), RCN Más (http 429) |
 | Documentales y estilo de vida | Travelxp Spain, Wonder, NatureTime | Pluto TV Documentales (http 429), Pluto TV Historia (http 429), Pluto TV Naturaleza (http 429), Smithsonian Channel Pluto TV (http 429), Pluto TV Investiga (http 429), Pluto TV Misterios (http 429), Archivos Forenses (http 429), Mi Coche Clásico (http 429), Obsesión por los Autos (http 429), Dulce by elGourmet (http 429), Plato del Dia by elGourmet (http 429), Tastemade (http 429), Tastemade Viajes (http 429), Homeful (http 429), Pluto TV Estilo de Vida (http 429), Historia y Vida (http 429), Crimen & Historia (http 429), El Mueble (http 429) |
 | Música | La 100, PowerHD, Vevo Latino, Vevo Pop Spain, Now 70s, Now 80s, Now Rock, Vevo '70s & '80s, Vevo '90s & '00s, DELUXE MUSIC, RTL 102.5, Cumbia Mix | MTV Pluto TV LatAm (http 429), MTV Biggest Pop (http 429), Pluto TV MTV Classic (http 429), MTV Flow Latino (http 429), MTV Rocks (http 429), Conciertos por Stingray (http 429), TikTok Radio en Español (http 429), MusicTop (http 400), Chamame TV (congelado) |
-| Internacionales | BBC News, Al Jazeera, Euronews Español, DW Español, France 24 Español, RTVE 24H, Bloomberg TV, Rai 1, TV5 Monde Info, T13 en vivo, Canal 13, Azteca Internacional, Telesur, SBT News, COM Brasil, NHK WORLD JAPAN, CGTN Español, TV Cultura, TV5 Monde Europe | CNN Headlines International (http 429), TVE Internacional Europe-Asia (bloqueo), Milenio Televisión (bloqueo), RCN Noticias (http 429), Arirang (servidor lento), UCL (http 404) |
+| Internacionales | BBC News, Al Jazeera, Euronews Español, DW Español, France 24 Español, RTVE 24H, Bloomberg TV, Rai 1, TV5 Monde Info, T13 en vivo, Canal 13, Azteca Internacional, Telesur, Arirang, SBT News, COM Brasil, NHK WORLD JAPAN, CGTN Español, TV Cultura, TV5 Monde Europe | CNN Headlines International (http 429), TVE Internacional Europe-Asia (bloqueo), Milenio Televisión (bloqueo), RCN Noticias (http 429), UCL (http 404) |
 | Estados Unidos | ABC News Live, NBC News NOW, CBS News 24/7, LiveNOW from FOX, Scripps News, Newsmax TV, Bloomberg, Reuters TV, Cheddar, USA Today, Telemundo Noticias Ahora, TODAY All Day, Entertainment Tonight, Tastemade, America's Test Kitchen, PBS Antiques Roadshow, PBS Nature, PBS Travel, Game Show Central, Comedy Dynamics | Noticias Telemundo Ahora (sin enlace directo), TMZ (sin enlace directo) |
 | España | 24h, Euronews Español, 3/24, Negocios, El País, Actualidad 360, Telemadrid, Canal Sur Andalucía, À Punt TV, ETB2, Televisión Canaria, Canal Extremadura, ETB1, Canal Sur Noticias, Canal 24 Horas Canarias, La 8 Mediterráneo, Beteve | euronews (http 404), La 1 (bloqueo), Telecinco (http 400), La Sexta (http 400), Cuatro (http 400), La 2 (bloqueo), Aragón TV (sin respuesta), Antena 3 (sin enlace directo), TV3Cat (sin enlace directo) |
 | Reino Unido | BBC News, GB News, TalkTV, CNN Headlines International, Bloomberg TV, BBC One, BBC Two, BBC Four, MasterChef UK, Great British Menu, Pointless UK, Tipping Point, 8 Out Of 10 Cats, History Hit, Antiques Road Trip, The Hotel Inspector, Homes Under Hammer, Real Wild, The Diary Of A CEO, Family Feud | The Guardian (sin respuesta), The Chat Show Channel (bloqueo), Sky News (sin enlace directo), ITV 1 (sin enlace directo), Channel 4 (sin enlace directo), Channel 5 (sin enlace directo), BBC Three (sin enlace directo) |
@@ -23,14 +23,14 @@ Actualizada: 29/12/2026 13:36 (Buenos Aires)
 
 | Motivo de exclusión | Canales |
 |---|---|
-| http 429 | 72 |
-| sin respuesta | 15 |
+| http 429 | 63 |
+| sin respuesta | 14 |
 | http 400 | 14 |
-| http 404 | 11 |
+| baja calidad | 13 |
 | bloqueo | 10 |
-| baja calidad | 9 |
+| http 404 | 8 |
 | no decodifica | 6 |
 | sin video | 1 |
+| http 500 | 1 |
 | http 504 | 1 |
 | congelado | 1 |
-| servidor lento | 1 |
