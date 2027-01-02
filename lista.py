@@ -36,10 +36,34 @@ ES = {"Albania":"Albania","Andorra":"Andorra","Argentina":"Argentina","Armenia":
 "Ukraine":"Ucrania","United Arab Emirates":"Emiratos Árabes Unidos","Weather":"Clima","日本 / Japan":"Japón"}
 
 
+# Servicios que limitan la cantidad de pedidos: de a uno, con pausa, y respetando lo que pidan esperar
+LENTO = E("SERVICIO_LENTO", "jmp2.uk")
+PAUSA = float(E("PAUSA", "3"))
+turno, proximo, rechazos = threading.Lock(), [0.0], [0]
+
+
 def bajar(url, limite=3_000_000, espera=12):
     r = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(r, timeout=espera) as f:
-        return f.read(limite), f.geturl()
+    if urllib.parse.urlsplit(url).hostname != LENTO:
+        with urllib.request.urlopen(r, timeout=espera) as f:
+            return f.read(limite), f.geturl()
+    for intento in range(3):
+        with turno:
+            if rechazos[0] >= 12:       # rechaza todo: se deja de insistir en esta corrida
+                raise urllib.error.HTTPError(url, 429, "límite de pedidos", {}, None)
+            time.sleep(max(0, proximo[0] - time.time()))
+            try:
+                with urllib.request.urlopen(r, timeout=espera) as f:
+                    rechazos[0] = 0
+                    return f.read(limite), f.geturl()
+            except urllib.error.HTTPError as e:
+                rechazos[0] += e.code == 429
+                if e.code != 429 or intento == 2:
+                    raise
+                pedido = e.headers.get("Retry-After", "")
+                proximo[0] = time.time() + min(int(pedido) if pedido.isdigit() else 20, 90)
+            finally:
+                proximo[0] = max(proximo[0], time.time() + PAUSA)
 
 
 def atributo(linea, nombre):
@@ -281,6 +305,15 @@ def main():
         return
 
     hechos, candado = {}, threading.Lock()
+    # Historial de las últimas pruebas de cada enlace: "1" funcionó, "0" falló
+    memoria = SALIDA.with_name("estado.json")
+    historial = json.loads(memoria.read_text("utf-8")) if memoria.exists() else {}
+    resultado = {}
+    anteriores = set(SALIDA.read_text("utf-8").splitlines()) if SALIDA.exists() else set()
+
+    def inestable(u):
+        h = historial.get(u, "")
+        return len(h) >= 4 and h.count("1") / len(h) < 0.7
 
     def una_vez(u):
         with candado:
@@ -294,10 +327,15 @@ def main():
 
     def elegir(c):
         primero, bloqueado = None, None
-        for u in c["cand"]:
+        for u in sorted(c["cand"], key=inestable):
             motivo, alto = una_vez(u)
+            if motivo != "http 429":
+                resultado[u] = "1" if motivo == "ok" else "0"
             if motivo == "ok":
                 return c, u, motivo, alto
+            # Un límite de pedidos no dice nada del canal: si venía andando, se conserva
+            if motivo == "http 429" and u in anteriores and not inestable(u):
+                return c, u, "ok sin verificar", 0
             primero = primero or motivo
             if motivo == "bloqueo":
                 bloqueado = bloqueado or u
@@ -333,7 +371,7 @@ def main():
 
     # 3. Los mejores TOPE de cada país; las noticias se muestran primero
     por_grupo, mostrado = collections.defaultdict(list), set()
-    for b in sorted(buenos, key=lambda b: b[0]["puesto"]):
+    for b in sorted(buenos, key=lambda b: (inestable(b[1]), b[0]["puesto"])):
         if len(por_grupo[b[0]["grupo"]]) < topes[b[0]["grupo"]]:
             por_grupo[b[0]["grupo"]].append(b)
     buenos = [b for g in por_grupo.values() for b in g]
@@ -353,15 +391,19 @@ def main():
         ruta.write_text("\n".join(lineas) + "\n", "utf-8")
 
     escribir(SALIDA, buenos)
+    for u, x in resultado.items():
+        historial[u] = (historial.get(u, "") + x)[-28:]      # una semana a cuatro pruebas por día
+    memoria.write_text(json.dumps({u: h for u, h in sorted(historial.items()) if any(u in c["cand"] for c in canales)},
+                                  indent=0, ensure_ascii=False) + "\n", "utf-8")
     for a in dict.fromkeys(archivos.values()):
         escribir(SALIDA.with_name(a), [b for b in buenos if archivos[b[0]["grupo"]] == a])
 
     ahora = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3)))
     dudosos = [c["nombre"] for c, _, m, _ in buenos if m != "ok"]
     r = [f"# Lista de TV abierta", "", f"Actualizada: {ahora:%d/%m/%Y %H:%M} (Buenos Aires)", "",
-         f"**{len(buenos)} canales** en {len(por_grupo)} carpetas. Mínimo: {MIN_ALTO}p.", ""]
+         f"**{len(buenos)} canales** en {len(por_grupo)} carpetas. Mínimo: {MIN_ALTO}p. Se revisa cuatro veces por día.", ""]
     if dudosos:
-        r += ["Incluidos sin verificar por bloqueo geográfico: " + ", ".join(dudosos), ""]
+        r += ["Incluidos sin verificar (bloqueo geográfico o límite de pedidos): " + ", ".join(dudosos), ""]
     r += ["| Carpeta | Canales | Principales que faltan hoy |", "|---|---|---|"]
     fallas = collections.defaultdict(list)
     for c in canales:
