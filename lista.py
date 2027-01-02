@@ -89,11 +89,19 @@ def leer_ranking(ruta):
         if m:
             cs = []
             for c in filter(None, (c.strip() for c in m[4].split(","))):
-                directo = re.search(r"<(https?://[^>]+)>", c)
-                ref, _, mostrar = re.sub(r"<[^>]*>", "", c).lstrip("*").partition("=")
-                cs.append((c.startswith("*"), ref.strip(), mostrar.strip(), directo[1] if directo else ""))
+                for j, parte in enumerate(re.split(r"\s+>\s+", c)):      # A > B: si falla A, entra B
+                    directo = re.search(r"<(https?://[^>]+)>", parte)
+                    minimo = re.search(r"\{(\d+)\}", parte)
+                    ref, _, mostrar = re.sub(r"<[^>]*>|\{[^}]*\}", "", parte).lstrip("*").partition("=")
+                    cs.append(dict(noticia=c.startswith("*"), ref=ref.strip(), mostrar=mostrar.strip(), alternativa=j,
+                                   directo=directo[1] if directo else "", minimo=int(minimo[1]) if minimo else MIN_ALTO))
             out.append((archivo, m[1].strip(), m[2], int(m[3] or TOPE), cs))
     return out
+
+
+def vale(opciones, minimo=MIN_ALTO):
+    """Enlaces de mejor a peor, sin los que declaran menos calidad que la pedida."""
+    return [u for a, u in sorted(opciones, key=lambda x: -x[0]) if not a or a >= minimo]
 
 
 def leer(texto):
@@ -147,7 +155,7 @@ def segmentos(texto, url):
     return out
 
 
-def probar(url):
+def probar(url, minimo=MIN_ALTO):
     """Devuelve (motivo, alto). motivo 'ok' = funciona ahora con la calidad pedida."""
     try:
         t0, final = bajar(url, 400_000)
@@ -163,7 +171,7 @@ def probar(url):
             v = variante(t, final)
             if v:
                 alto, destino = v
-                if alto and alto < MIN_ALTO:
+                if alto and alto < minimo:
                     return "baja calidad", alto
                 b, destino = bajar(destino, 3_000_000)
                 t = b.decode("utf-8", "ignore")
@@ -204,7 +212,7 @@ def probar(url):
     if not altos or not max(altos):
         return "no decodifica", alto
     alto = max(altos)
-    return ("ok" if alto >= MIN_ALTO else "baja calidad"), alto
+    return ("ok" if alto >= minimo else "baja calidad"), alto
 
 
 def respaldo():
@@ -216,8 +224,6 @@ def respaldo():
                 continue
             m = re.search(r"\((\d+)p\)", nombre)
             alto = int(m[1]) if m else 0
-            if alto and alto < MIN_ALTO:
-                continue
             i = atributo(info, "tvg-id").split("@")[0].lower()
             if i:
                 nombres.setdefault(i, re.sub(r"\s*[(\[].*", "", nombre))
@@ -253,7 +259,7 @@ def main():
             c["cand"].append(url)
         extra = por_id.get(ident.lower(), []) if ident else []
         extra = extra + por_nombre.get(("UK" if pais == "GB" else pais, clave(nombre)), [])
-        c["cand"] += [u for _, u in sorted(extra, reverse=True)]
+        c["cand"] += vale(extra)
 
     # 2. Carpetas en el orden del ranking
     ranking = leer_ranking(E("RANKING", "ranking.txt"))
@@ -262,37 +268,40 @@ def main():
     archivos = {g: a for a, g, _, _, _ in ranking}
     lugar = {g: n for n, g in enumerate(topes)}
 
-    def buscar(grupo, pais, ref):
+    def buscar(grupo, pais, ref, minimo):
         if re.match(r"@[A-Z]{2}:", ref):
-            cand = [u for _, u in sorted(por_nombre.get((ref[1:3], clave(ref[4:])), []), key=lambda x: -x[0])]
+            cand = vale(por_nombre.get((ref[1:3], clave(ref[4:])), []), minimo)
             ident, nombre = datos.get(cand[0], ("", ref[4:])) if cand else ("", ref[4:])
             return dict(nombre=nombre, id=ident, logo="", pais=pais, local=False, cand=cand)
         if ref.startswith("@"):
             i = ref[1:].lower()
             local = i.endswith("." + MI_PAIS.lower())
             return dict(nombre=nombres.get(i, ref[1:].split(".")[0]), id=ref[1:], logo="", pais=pais, local=local,
-                        cand=[u for _, u in sorted(por_id.get(i, []), key=lambda x: -x[0])])
+                        cand=vale(por_id.get(i, []), minimo))
         k = clave(ref)
         grupos = [g for g in fuente if g == grupo or grupo.startswith(g)] + \
                  [g for g in fuente if any(c["pais"] == pais for c in fuente[g].values())] + list(fuente)
         c = next((fuente[g][k] for g in grupos if k in fuente[g]), None)
         return c or dict(nombre=ref, id="", logo="", pais=pais, local=pais == MI_PAIS,
-                         cand=[u for _, u in por_nombre.get(("UK" if pais == "GB" else pais, k), [])])
+                         cand=vale(por_nombre.get(("UK" if pais == "GB" else pais, k), []), minimo))
 
     for _, grupo, pais, tope, lista in ranking:
         usados = set()
-        for n, (noticia, ref, mostrar, directo) in enumerate(lista, 1):
-            c = buscar(grupo, pais, ref)
+        n = 0
+        for x in lista:
+            noticia, ref, mostrar, directo = x["noticia"], x["ref"], x["mostrar"], x["directo"]
+            n += x["alternativa"] == 0
+            c = buscar(grupo, pais, ref, x["minimo"])
             if directo:
                 c = dict(c, cand=[directo] + c["cand"])
-            c = dict(c, nombre=mostrar or c["nombre"], grupo=grupo, noticia=noticia, puesto=n, cand=list(dict.fromkeys(c["cand"]))[:5])
+            c = dict(c, nombre=mostrar or c["nombre"], grupo=grupo, noticia=noticia, puesto=n, alternativa=x["alternativa"], minimo=x["minimo"], cand=list(dict.fromkeys(c["cand"]))[:5])
             k = clave(c["nombre"])
             if k in usados or k in vetados:
                 continue
             if c["cand"]:
                 usados.add(k)
                 canales.append(c)
-            elif n <= tope:
+            elif n <= tope and x["alternativa"] == 0:
                 sin_enlace[grupo].append(c["nombre"])
         sin_enlace[grupo] = [x for x in dict.fromkeys(sin_enlace[grupo]) if clave(x) not in usados]
     print(f"Canales a probar: {len(canales)} en {len(topes)} carpetas", flush=True)
@@ -315,21 +324,21 @@ def main():
         h = historial.get(u, "")
         return len(h) >= 4 and h.count("1") / len(h) < 0.7
 
-    def una_vez(u):
+    def una_vez(u, minimo):
         with candado:
-            f = hechos.get(u)
+            f = hechos.get((u, minimo))
             mio = f is None
             if mio:
-                f = hechos[u] = cf.Future()
+                f = hechos[u, minimo] = cf.Future()
         if mio:
-            f.set_result(probar(u))
+            f.set_result(probar(u, minimo))
         return f.result()
 
     def elegir(c):
         primero, bloqueado = None, None
         for u in sorted(c["cand"], key=inestable):
-            motivo, alto = una_vez(u)
-            if motivo != "http 429":
+            motivo, alto = una_vez(u, c["minimo"])
+            if motivo != "http 429" and resultado.get(u) != "1":
                 resultado[u] = "1" if motivo == "ok" else "0"
             if motivo == "ok":
                 return c, u, motivo, alto
@@ -371,8 +380,11 @@ def main():
 
     # 3. Los mejores TOPE de cada país; las noticias se muestran primero
     por_grupo, mostrado = collections.defaultdict(list), set()
-    for b in sorted(buenos, key=lambda b: (inestable(b[1]), b[0]["puesto"])):
-        if len(por_grupo[b[0]["grupo"]]) < topes[b[0]["grupo"]]:
+    ocupados = set()
+    for b in sorted(buenos, key=lambda b: (inestable(b[1]), b[0]["puesto"], b[0]["alternativa"])):
+        lugar_propio = (b[0]["grupo"], b[0]["puesto"])
+        if lugar_propio not in ocupados and len(por_grupo[b[0]["grupo"]]) < topes[b[0]["grupo"]]:
+            ocupados.add(lugar_propio)
             por_grupo[b[0]["grupo"]].append(b)
     buenos = [b for g in por_grupo.values() for b in g]
 
@@ -407,7 +419,7 @@ def main():
     r += ["| Carpeta | Canales | Principales que faltan hoy |", "|---|---|---|"]
     fallas = collections.defaultdict(list)
     for c in canales:
-        if id(c) in primeros and c["puesto"] <= topes[c["grupo"]] and not any(b[0] is c for b in buenos):
+        if id(c) in primeros and c["alternativa"] == 0 and c["puesto"] <= topes[c["grupo"]] and not any(b[0] is c for b in buenos):
             fallas[c["grupo"]].append(f"{c['nombre']} ({primeros[id(c)]})")
     for g in dict.fromkeys(b[0]["grupo"] for b in buenos):
         nombres_g = ", ".join(b[0]["nombre"] for b in buenos if b[0]["grupo"] == g)
