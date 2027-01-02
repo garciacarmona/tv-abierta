@@ -1,8 +1,8 @@
-# Verifica los canales y publica la lista cada 24 horas
+# Verifica los canales y publica la lista cuatro veces por día
 name: Actualizar lista
 on:
   schedule:
-    - cron: "17 8 * * *"
+    - cron: "23 2,8,14,20 * * *"      # GitHub puede demorarlas varias horas
   workflow_dispatch:
   push:
     paths: [".github/workflows/actualizar.yml", "lista.py", "ranking.txt", "excluir.txt"]
@@ -31,7 +31,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ./*.m3u README.md
+          git add ./*.m3u README.md estado.json
           git commit -q -m "Actualización $(date -u +%F)" || exit 0
           git pull -q --rebase
           git push -q
