@@ -90,11 +90,11 @@ def leer_ranking(ruta):
             cs = []
             for c in filter(None, (c.strip() for c in m[4].split(","))):
                 for j, parte in enumerate(re.split(r"\s+>\s+", c)):      # A > B: si falla A, entra B
-                    directo = re.search(r"<(https?://[^>]+)>", parte)
+                    directo = re.findall(r"<(https?://[^>]+)>", parte)
                     minimo = re.search(r"\{(\d+)\}", parte)
                     ref, _, mostrar = re.sub(r"<[^>]*>|\{[^}]*\}", "", parte).lstrip("*").partition("=")
                     cs.append(dict(noticia=c.startswith("*"), ref=ref.strip(), mostrar=mostrar.strip(), alternativa=j,
-                                   directo=directo[1] if directo else "", minimo=int(minimo[1]) if minimo else MIN_ALTO))
+                                   directo=directo, minimo=int(minimo[1]) if minimo else MIN_ALTO))
             out.append((archivo, m[1].strip(), m[2], int(m[3] or TOPE), cs))
     return out
 
@@ -293,7 +293,7 @@ def main():
             n += x["alternativa"] == 0
             c = buscar(grupo, pais, ref, x["minimo"])
             if directo:
-                c = dict(c, cand=[directo] + c["cand"])
+                c = dict(c, cand=directo + c["cand"], directos=directo)
             c = dict(c, nombre=mostrar or c["nombre"], grupo=grupo, noticia=noticia, puesto=n, alternativa=x["alternativa"], minimo=x["minimo"], cand=list(dict.fromkeys(c["cand"]))[:5])
             k = clave(c["nombre"])
             if k in usados or k in vetados:
@@ -347,7 +347,8 @@ def main():
                 return c, u, "ok sin verificar", 0
             primero = primero or motivo
             if motivo == "bloqueo":
-                bloqueado = bloqueado or u
+                # un enlace agregado a mano tiene que andar de verdad: no se acepta bloqueado
+                bloqueado = bloqueado or (u if u not in c.get("directos", []) else None)
         # El control corre fuera del país: un bloqueo geográfico en un canal propio no prueba que esté roto.
         if c["local"] and bloqueado:
             return c, bloqueado, "ok sin verificar", 0
